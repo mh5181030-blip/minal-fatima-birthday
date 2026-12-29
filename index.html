@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Minal Fatima • 26 December</title>
+  <meta name="description" content="A magical interactive 26 December birthday surprise created with love for Minal Fatima." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Great+Vibes&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Desktop soft starry backdrop -->
+  <div class="desktop-backdrop" aria-hidden="true"></div>
+
+  <!-- Main 9:16 mobile stage -->
+  <div class="stage" id="stage">
+    <!-- Dynamic full-bleed backgrounds -->
+    <div class="bg-layer bg-password active" id="bgPassword"></div>
+    <div class="bg-layer bg-main" id="bgMain"></div>
+    <div class="bg-vignette" aria-hidden="true"></div>
+
+    <!-- Ambient particles canvas (stars, petals, hearts, sparkles) -->
+    <canvas id="ambientCanvas" class="overlay-canvas"></canvas>
+
+    <!-- Scene 9 fireworks & sky lanterns canvas -->
+    <canvas id="finaleCanvas" class="overlay-canvas finale-canvas"></canvas>
+
+    <!-- Flash transition overlay (for Scene 1 -> Scene 2) -->
+    <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+
+    <!-- Subtle simulated browser bar (shown in Video Tour mode during scenes 2-9) -->
+    <div class="mini-browser-bar" id="miniBrowserBar" aria-hidden="true">
+      <div class="browser-pill">
+        <span class="lock-dot">🔒</span>
+        <span class="browser-url">mh5181030-blip.github.io/minal-fatima-birthday</span>
+      </div>
+      <div class="browser-dots">⋮</div>
+    </div>
+
+    <!-- Top floating controls (interactive mode) -->
+    <div class="top-controls" id="topControls">
+      <button class="icon-chip" id="tourBtn" title="Watch Auto Video Tour">▶ Tour</button>
+      <button class="icon-chip icon-round" id="musicBtn" title="Toggle Birthday Music" aria-label="Toggle music">🔇</button>
+    </div>
+
+    <!-- ================= SCENE 1: TIKTOK POV HOOK & WHATSAPP REVEAL ================= -->
+    <section class="scene scene-hook" id="scene-hook" data-scene="hook">
+      <div class="hook-bg"></div>
+      <div class="hook-content">
+        <p class="hook-caption">
+          POV: A simple Happy Birthday message isn't enough for my sweetest niece, so I made a whole website for her. <span class="emoji-soft">💕💜</span>
+        </p>
+
+        <div class="wa-card">
+          <div class="wa-wallpaper">
+            <div class="wa-date-pill">26 December</div>
+            <div class="wa-bubble-sent">
+              <div class="wa-link-preview">
+                <div class="wa-preview-thumb">
+                  <img src="assets/photo2.jpg" alt="Minal Fatima" />
+                </div>
+                <div class="wa-preview-meta">
+                  <div class="wa-preview-title">Happy Birthday Minal Fatima 🎂</div>
+                  <div class="wa-preview-desc">A special 26 December birthday surprise just for you ✨💜</div>
+                  <div class="wa-preview-domain">mh5181030-blip.github.io/minal-fatima-birthday</div>
+                </div>
+              </div>
+              <div class="wa-msg-text">
+                Happy Birthday, Minal Fatima! Open your surprise 💜<br />
+                <span class="wa-url">https://mh5181030-blip.github.io/minal-fatima-birthday</span>
+              </div>
+              <div class="wa-time">12:00 AM <span class="wa-ticks">✓✓</span></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="pill-btn hook-enter-btn" id="hookEnterBtn">Open Surprise 💜</button>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 2: SECRET PASSWORD GATE ================= -->
+    <section class="scene scene-password" id="scene-password" data-scene="password">
+      <div class="scene-inner password-inner">
+        <div class="glass-card password-card" id="passwordCard">
+          <div class="padlock-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+              <path d="M21 29V20c0-6.1 4.9-11 11-11s11 4.9 11 11v9" stroke="#f6c7ff" stroke-width="4.2" stroke-linecap="round"/>
+              <rect x="14" y="27" width="36" height="27" rx="8" fill="url(#padGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+              <circle cx="32" cy="39" r="3.8" fill="#fff"/>
+              <path d="M32 42v6" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="padGrad" x1="14" y1="27" x2="50" y2="54">
+                  <stop offset="0%" stop-color="#ec62c6"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <h1 class="script-title pwd-title">Enter Password <span class="heart-accent">💜</span></h1>
+          <p class="subtitle pwd-subtitle">A secret 26 December birthday gift for <strong>Minal Fatima</strong></p>
+
+          <div class="pwd-input-wrap" id="pwdInputWrap">
+            <input
+              type="password"
+              id="pwdInput"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="Enter secret password"
+              autocomplete="off"
+              aria-label="Secret password"
+            />
+            <button type="button" class="pwd-eye" id="pwdEye" aria-label="Show or hide password">👁</button>
+          </div>
+
+          <div class="pwd-dots" id="pwdDots" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <p class="pwd-error" id="pwdError" role="alert"></p>
+
+          <button class="pill-btn unlock-btn" id="unlockBtn">Unlock ♡</button>
+        </div>
+      </div>
+
+      <!-- Mini floating date ribbon gently sitting above bottom -->
+      <div class="password-footer-tag">26 December • Made for Minal Fatima</div>
+    </section>
+
+    <!-- ================= SCENE 3: WELCOME & COUNTDOWN ================= -->
+    <section class="scene scene-welcome" id="scene-welcome" data-scene="welcome">
+      <div class="scene-inner center-col">
+        <div class="date-badge">✨ 26 DECEMBER ✨</div>
+        <h2 class="script-title hero-script">Welcome to<br />Minal Fatima's<br />Birthday</h2>
+
+        <div class="glass-card welcome-msg-card">
+          <p>
+            Every giggle, smile, and little moment with you is pure magic.
+            Today we celebrate our sweetest niece — our brightest little star! 💜
+          </p>
+        </div>
+
+        <div class="countdown-wrap">
+          <svg class="countdown-svg" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff85d0"/>
+                <stop offset="50%" stop-color="#b388ff"/>
+                <stop offset="100%" stop-color="#ffd97d"/>
+              </linearGradient>
+              <filter id="ringGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <circle class="ring-orbit" cx="110" cy="110" r="98"/>
+            <circle class="ring-track" cx="110" cy="110" r="82"/>
+            <circle class="ring-progress" id="countdownRing" cx="110" cy="110" r="82" filter="url(#ringGlow)"/>
+          </svg>
+          <div class="countdown-number" id="countdownNumber">5</div>
+        </div>
+        <div class="countdown-label">Get ready for your surprise... ✨</div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 4: SWEET MEMORIES POLAROID GRID ================= -->
+    <section class="scene scene-memories" id="scene-memories" data-scene="memories">
+      <div class="scene-inner memories-inner">
+        <div class="scene-header-compact">
+          <h2 class="script-title section-script">Our Sweet Memories</h2>
+          <p class="subtitle compact-sub">Beautiful moments with Minal Fatima • Tap to view 💜</p>
+        </div>
+
+        <div class="polaroid-grid" id="polaroidGrid">
+          <!-- Populated cleanly by app.js -->
+        </div>
+
+        <div class="scene-actions">
+          <button class="pill-btn" id="memoriesNextBtn">Next ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 5: SPIN THE BIRTHDAY WHEEL ================= -->
+    <section class="scene scene-wheel" id="scene-wheel" data-scene="wheel">
+      <div class="scene-inner center-col wheel-inner">
+        <div class="scene-header-compact">
+          <h2 class="script-title section-script">Spin the Birthday Wheel</h2>
+          <p class="subtitle compact-sub">Let's see what fun surprise destiny has for you!</p>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true">
+            <span class="pointer-heart">❤</span>
+            <span class="pointer-tip"></span>
+          </div>
+          <canvas id="wheelCanvas" width="640" height="640"></canvas>
+          <div class="wheel-center-hub" aria-hidden="true">
+            <span>💜</span>
+          </div>
+        </div>
+
+        <div class="stacked-btns">
+          <button class="pill-btn" id="spinBtn">Spin 🎯</button>
+          <button class="pill-btn pill-btn-soft" id="wheelNextBtn">Next ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 6: SEALED ENVELOPE & TYPEWRITER LETTER ================= -->
+    <section class="scene scene-letter" id="scene-letter" data-scene="letter">
+      <div class="scene-inner center-col letter-inner">
+        <div class="scene-header-compact">
+          <h2 class="script-title section-script">A Letter for You 💌</h2>
+          <p class="subtitle compact-sub">A Special Birthday Letter for Minal Fatima</p>
+        </div>
+
+        <!-- Sealed envelope state -->
+        <div class="envelope-stage" id="envelopeStage">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Tap to open birthday letter">
+            <div class="env-back"></div>
+            <div class="env-letter-peek">
+              <span>26 Dec • For Minal</span>
+            </div>
+            <div class="env-flap"></div>
+            <div class="env-pocket"></div>
+            <div class="env-seal">
+              <span>❤</span>
+            </div>
+          </div>
+          <p class="tap-hint" id="envTapHint">Tap the envelope to open ✨</p>
+        </div>
+
+        <!-- Opened lined paper letter state -->
+        <div class="letter-paper-wrap" id="letterPaperWrap">
+          <div class="letter-paper" id="letterPaper">
+            <div class="paper-margin-line"></div>
+            <div class="paper-date">26 December • Happy Birthday</div>
+            <div class="letter-body" id="letterBody"></div>
+          </div>
+        </div>
+
+        <div class="scene-actions letter-actions">
+          <button class="pill-btn" id="letterNextBtn">Next ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 7: INTERACTIVE BIRTHDAY WISHES ================= -->
+    <section class="scene scene-wishes" id="scene-wishes" data-scene="wishes">
+      <div class="scene-inner center-col wishes-inner">
+        <div class="scene-header-compact">
+          <h2 class="script-title section-script">My Birthday Wishes for You</h2>
+          <p class="subtitle compact-sub">Tap below to unlock each blessing for Minal ✨</p>
+        </div>
+
+        <button class="pill-btn reveal-wish-btn" id="revealWishBtn">Reveal a wish ✨</button>
+
+        <div class="wishes-list" id="wishesList"></div>
+
+        <div class="scene-actions wishes-actions">
+          <button class="pill-btn pill-btn-soft hidden" id="wishesNextBtn">Next Surprise 🎁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 8: CELEBRATION CARD & PURPLE ROSE BOUQUET ================= -->
+    <section class="scene scene-bouquet" id="scene-bouquet" data-scene="bouquet">
+      <div class="scene-inner center-col bouquet-inner">
+        <div class="date-badge small-badge">26 December • Birthday Queen</div>
+        <h2 class="script-title bouquet-script">Happy Birthday,<br />Minal Fatima! <span class="heart-accent">❤️</span></h2>
+
+        <div class="glass-card bouquet-msg-card">
+          <p>
+            Another year of watching our sweetest niece shine brighter than the stars.
+            May this beautiful new chapter bring you endless smiles, answered prayers,
+            sweet surprises, and all the love your heart can hold.
+          </p>
+        </div>
+
+        <div class="bouquet-visual">
+          <div class="bouquet-glow"></div>
+          <img src="assets/bouquet.jpg" alt="Glowing purple rose bouquet for Minal Fatima" class="bouquet-img" />
+          <div class="bouquet-tag">With Love ♡</div>
+        </div>
+
+        <button class="pill-btn surprise-btn" id="bouquetNextBtn">One Last Surprise 🎁</button>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 9: FIREWORKS FINALE & SKY LANTERNS ================= -->
+    <section class="scene scene-finale" id="scene-finale" data-scene="finale">
+      <div class="scene-inner center-col finale-inner">
+        <div class="finale-led-wrap">
+          <canvas id="ledDateCanvas" width="760" height="190"></canvas>
+          <div class="finale-name-sub">✨ MINAL FATIMA ✨</div>
+        </div>
+
+        <div class="glass-card finale-card">
+          <p class="script-quote">
+            Happy Birthday, dearest Minal Fatima!
+            Of all the blessings in our family, one of the sweetest is you.
+            May your year sparkle with pure joy! <span class="heart-accent">❤️</span>
+          </p>
+          <div class="finale-date-foot">26 December • Always Proud of You</div>
+        </div>
+
+        <button class="pill-btn replay-btn" id="replayBtn">Replay 🔁</button>
+      </div>
+    </section>
+
+    <!-- ================= MODALS ================= -->
+    <!-- Lightbox modal for Polaroid Photos -->
+    <div class="modal-backdrop" id="photoModal" aria-hidden="true">
+      <div class="modal-card photo-modal-card">
+        <div class="photo-modal-frame">
+          <img class="photo-modal-blur" id="modalPhotoBlur" src="" alt="" aria-hidden="true" />
+          <img class="photo-modal-img" id="modalPhotoImg" src="" alt="" />
+        </div>
+        <div class="photo-modal-caption" id="modalPhotoCaption"></div>
+        <button class="pill-btn modal-close-btn" id="photoModalCloseBtn">Close ♡</button>
+      </div>
+    </div>
+
+    <!-- Wheel Result modal -->
+    <div class="modal-backdrop" id="wheelModal" aria-hidden="true">
+      <div class="modal-card glass-card wheel-modal-card">
+        <div class="wheel-result-emoji" id="wheelResultEmoji">🎁</div>
+        <div class="wheel-result-eyebrow">Birthday Destiny Says</div>
+        <h3 class="script-title wheel-result-title" id="wheelResultTitle">Special Gift</h3>
+        <p class="wheel-result-note" id="wheelResultNote">Today the birthday queen gets whatever makes her smile brightest!</p>
+        <div class="modal-btn-row">
+          <button class="pill-btn" id="spinAgainBtn">Spin Again 🎯</button>
+          <button class="pill-btn pill-btn-soft" id="wheelModalCloseBtn">Close 💜</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle simulated tap ring (used in Video Tour mode for realism) -->
+    <div class="tap-ripple" id="tapRipple" aria-hidden="true"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
